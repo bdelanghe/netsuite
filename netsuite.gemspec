@@ -50,5 +50,5 @@ Gem::Specification.new do |gem|
   gem.add_dependency 'tzinfo', '~> 2.0'
 
   gem.add_development_dependency 'rspec', '~> 3.13.0'
-  gem.add_development_dependency 'webmock', '~> 3.19'
+  gem.add_development_dependency 'webmock', '~> 4.3'
 end
