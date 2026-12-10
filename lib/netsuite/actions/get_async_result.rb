@@ -31,7 +31,12 @@ module NetSuite
       end
 
       def success?
-        @success ||= response_hash&.dig(:status, :@is_success) == 'true'
+        status = response_hash.is_a?(Hash) ? response_hash[:status] : nil
+        @success ||= if status.is_a?(Hash)
+          status[:@is_success] == 'true'
+        else
+          %w[finished finishedWithErrors].include?(status)
+        end
       end
 
       def action_name

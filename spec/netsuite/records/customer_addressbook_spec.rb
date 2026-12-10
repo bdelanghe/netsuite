@@ -103,7 +103,7 @@ describe NetSuite::Records::CustomerAddressbook do
   end
 
   describe '#initialize_from_record (API < 2014_2)' do
-    before { NetSuite::Configuration.api_version = '2014_1' }
+    before { allow(NetSuite::Configuration).to receive(:api_version).and_return('2014_1') }
 
     let(:legacy_attrs) do
       {
