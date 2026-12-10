@@ -45,7 +45,7 @@ describe NetSuite::Records::ContactAddressbook do
 
   describe '#initialize' do
     context 'with a flat attributes hash (no :addressbook wrapper)' do
-      before { NetSuite::Configuration.api_version = '2014_2' }
+      before { allow(NetSuite::Configuration).to receive(:api_version).and_return('2014_2') }
 
       let(:record) { described_class.new(label: 'Shipping', internal_id: '7') }
 
@@ -59,7 +59,7 @@ describe NetSuite::Records::ContactAddressbook do
     end
 
     context 'with an :addressbook-wrapped hash (API >= 2014_2)' do
-      before { NetSuite::Configuration.api_version = '2014_2' }
+      before { allow(NetSuite::Configuration).to receive(:api_version).and_return('2014_2') }
 
       let(:record) { described_class.new(post_2014_attrs) }
 
@@ -93,7 +93,7 @@ describe NetSuite::Records::ContactAddressbook do
   # ── initialize_from_record: API < 2014_2 branch ──────────────────────────
 
   describe '#initialize_from_record (API < 2014_2)' do
-    before { NetSuite::Configuration.api_version = '2014_1' }
+    before { allow(NetSuite::Configuration).to receive(:api_version).and_return('2014_1') }
 
     let(:source) { described_class.new(pre_2014_attrs) }
     let(:copy)   { described_class.new(source) }
@@ -158,7 +158,7 @@ describe NetSuite::Records::ContactAddressbook do
   # ── initialize_from_record: API >= 2014_2 branch ─────────────────────────
 
   describe '#initialize_from_record (API >= 2014_2)' do
-    before { NetSuite::Configuration.api_version = '2014_2' }
+    before { allow(NetSuite::Configuration).to receive(:api_version).and_return('2014_2') }
 
     let(:source) { described_class.new(post_2014_attrs) }
     let(:copy)   { described_class.new(source) }

@@ -36,6 +36,8 @@ describe 'SOAP HTTP Integration', :webmock_integration do
   end
 
   describe 'CheckAsyncStatus via HTTP' do
+    let(:job_id) { 'WEBSERVICES_3392464_ASYNC_JOB_001' }
+
     before do
       stub_soap_response(fixture('check_async_status/check_async_status_pending.xml'))
     end
@@ -50,8 +52,8 @@ describe 'SOAP HTTP Integration', :webmock_integration do
       response = NetSuite::Actions::CheckAsyncStatus.call([job_id])
       expect(response.body[:job_id]).to be_a(String).and eq(job_id)
       expect(response.body[:status]).to be_a(String).and eq('pending')
-      expect(response.body[:percent_completed]).to be_a(String).and eq('0.0')
-      expect(response.body[:est_remaining_duration]).to be_a(String).and eq('0.0')
+      expect(response.body[:percent_complete]).to be_a(String).and eq('0')
+      expect(response.body[:est_remaining_duration]).to be_a(String).and eq('0')
     end
   end
 
